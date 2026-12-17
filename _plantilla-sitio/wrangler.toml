@@ -1,0 +1,23 @@
+name = "atolinganoticias"
+main = "_worker.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = true
+preview_urls = false
+account_id = "e11b6e45867d6fa3b852b9c5947ed2b3"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "news_db_zacatecas"
+database_id = "eee441af-c9b5-44f7-b1b0-c8cc45a493ab"
+
+[vars]
+SITE_SLUG = "atolinganoticias"
+SITE_DOMAIN = "atolinganoticias.zacatecas-cms.workers.dev"
+CMS_API = "https://zacatecas-cms.zacatecas-cms.workers.dev"

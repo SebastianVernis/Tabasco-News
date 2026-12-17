@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://atolinganoticias.zacatecas-cms.workers.dev/sitemap.xml

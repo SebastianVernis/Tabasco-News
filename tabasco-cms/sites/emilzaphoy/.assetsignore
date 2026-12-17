@@ -1,0 +1,8 @@
+wrangler.toml
+_worker.js
+article-middleware.js
+_redirects
+.wrangler/
+.assetsignore
+functions/
+*.md

@@ -1,0 +1,21 @@
+-- Seed SITIOS de la red Tabasco (19)
+INSERT OR IGNORE INTO SITIOS (SLUG, NOMBRE, TAGLINE, DOMINIO, FACEBOOK_ACTIVO) VALUES
+  ('noticiestabasco', 'Noticias Tabasco', 'El estado entero, cada hora', 'https://noticiestabasco.tabascomx.workers.dev', 0),
+  ('villahermosahoy', 'Villahermosa Hoy', 'El corazón de Villahermosa', 'https://villahermosahoy.tabascomx.workers.dev', 0),
+  ('cunduacanhoy', 'Cunduacán Hoy', 'La tierra del cacao, sin filtros', 'https://cunduacanhoy.tabascomx.workers.dev', 0),
+  ('comalcalcoinforma', 'Comalcalco Informa', 'El cacao y la costa, al día', 'https://comalcalcoinforma.tabascomx.workers.dev', 0),
+  ('cardenashoy', 'Cárdenas Hoy', 'La ciudad petrolera, de frente', 'https://cardenashoy.tabascomx.workers.dev', 0),
+  ('paraisosur', 'Paraíso Sur', 'El mar y el puerto, siempre a tiempo', 'https://paraisosur.tabascomx.workers.dev', 0),
+  ('nacajucadigital', 'Nacajuca Digital', 'La voz de la Chontalpa profunda', 'https://nacajucadigital.tabascomx.workers.dev', 0),
+  ('jalpamendezhoy', 'Jalpa Méndez Hoy', 'El municipio que también informa', 'https://jalpamendezhoy.tabascomx.workers.dev', 0),
+  ('teapainforma', 'Teapa Informa', 'La sierra tabasqueña, municipio a municipio', 'https://teapainforma.tabascomx.workers.dev', 0),
+  ('tacotalpaviva', 'Tacotalpa Viva', 'La sierra viva, entre ríos', 'https://tacotalpaviva.tabascomx.workers.dev', 0),
+  ('balancanhoy', 'Balancán Hoy', 'La puerta del oriente tabasqueño', 'https://balancanhoy.tabascomx.workers.dev', 0),
+  ('emilzaphoy', 'Emiliano Zapata', 'El llano y el río, sin adornos', 'https://emilzaphoy.tabascomx.workers.dev', 0),
+  ('huimanguillonoticias', 'Huimanguillo Noticias', 'La tierra grande, informada', 'https://huimanguillonoticias.tabascomx.workers.dev', 0),
+  ('jonutavoz', 'Jonuta Voz', 'El río cuenta su historia', 'https://jonutavoz.tabascomx.workers.dev', 0),
+  ('centlainforma', 'Centla Informa', 'Donde nace el Tabasco', 'https://centlainforma.tabascomx.workers.dev', 0),
+  ('jalapahoy', 'Jalapa Hoy', 'La sierra del cacao, al día', 'https://jalapahoy.tabascomx.workers.dev', 0),
+  ('tenosiquealdia', 'Tenosique al Día', 'La frontera del Usumacinta', 'https://tenosiquealdia.tabascomx.workers.dev', 0),
+  ('macuspanahoy', 'Macuspana Hoy', 'El petróleo y el río, al día', 'https://macuspanahoy.tabascomx.workers.dev', 0,
+  ('memesoposicion', 'Memes de Oposición', 'El humor que sí molesta al poder', 'https://memesoposicion.tabascomx.workers.dev', 0);

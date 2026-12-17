@@ -1,0 +1,206 @@
+/* Arquetipo: Revista de autor
+   Retícula asimétrica, display a gran cuerpo, capitular, cita a página
+   completa. Mucho aire: el ritmo lo marca el texto, no los filetes. */
+
+body{letter-spacing:.002em}
+main.wrap{--gutter:1.5rem}
+
+/* ---------------------------------------------------- cinta de edición */
+.rv-edicion{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap;
+  padding:.7rem 0 .9rem;border-bottom:1px solid var(--line);margin-bottom:var(--s5);
+  font-family:var(--text);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rv-num{font-family:var(--display);font-size:1rem;letter-spacing:.02em;color:var(--accent);text-transform:none}
+.rv-mes{color:var(--ink)}
+.rv-region{margin-left:auto}
+
+/* ---------------------------------------------------- apertura */
+.rv-apertura{margin-bottom:var(--s5)}
+.rv-apertura .hero{margin-bottom:0}
+.hero .kicker{font-size:.66rem;letter-spacing:.24em}
+.hero .lead-txt p{font-size:1.04rem;line-height:1.6}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-.025em}
+
+/* portada partida: el texto manda, la foto respira al lado */
+.hero-revista{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.6rem,4vw,4rem);
+  align-items:end;padding-top:var(--s3)}
+.hero-revista .hero-copy{gap:var(--s4)}
+.hero-revista .slot-lead{gap:var(--s3)}
+.hero-revista h1{font-size:clamp(2.4rem,5.8vw,5rem)}
+.hero-revista .hero-img .ph{aspect-ratio:4/5}
+.hero-revista .hero-more{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:.15rem;
+  width:max-content;letter-spacing:.16em}
+.hero-revista .hero-more:hover{color:var(--accent);border-color:var(--accent)}
+
+/* portada en tercios: la columna del lead se come la página */
+.hero-3col{grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr) minmax(0,.8fr);gap:var(--s5) var(--s4)}
+.hero-3col .slot-lead .ph{aspect-ratio:3/2}
+.hero-3col .slot-lead .ph img{width:100%;height:100%;object-fit:cover}
+.hero-3col .hero-col{border-left:0;padding-left:0;border-top:1px solid var(--ink);padding-top:var(--s3)}
+.hero-3col .card-brief{border-bottom:1px solid var(--line);padding-bottom:var(--s3)}
+.hero-3col .card-brief h3{font-size:1.02rem;font-weight:500}
+/* cuando no hay foto, la plana se vuelve plancha tipográfica, no un hueco */
+.rv-apertura .ph{background:var(--band);border:1px solid var(--line)}
+.rv-apertura .ph-vacia-txt{font-family:var(--display);font-style:italic;
+  font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:.01em;color:var(--muted)}
+
+/* portada con veladura: menos caja, más foto */
+.hero-overlay{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:var(--s5)}
+.hero-overlay .slot-lead{padding:var(--s5) var(--s4) var(--s4)}
+.hero-overlay .slot-lead h1{font-size:clamp(2rem,4.2vw,3.6rem)}
+.hero-overlay .slot-lead .kicker{background:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.7);padding:0 0 .2rem}
+/* columnas del hero: fichas breves, sin foto, con aire */
+.hero-col .card-brief{padding-bottom:var(--s3);border-bottom:1px solid var(--line)}
+.hero-col .card-brief:last-child{border-bottom:0;padding-bottom:0}
+.hero-col .card-brief h3{font-size:1rem;font-weight:500;line-height:1.3}
+
+/* portada numerada */
+.hero-numeros h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:400}
+.hero-numeros .card-index .num{font-size:2.6rem;font-weight:400}
+.hero-numeros .card-index h3{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:500}
+
+/* ---------------------------------------------------- carta + sumario */
+.rv-carta{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:clamp(1.8rem,5vw,4.5rem);align-items:start;
+  padding:var(--s5) 0;border-top:1px solid var(--line);margin-bottom:var(--s5)}
+.rv-carta-txt{font-family:var(--display);font-size:clamp(1.06rem,1.5vw,1.24rem);line-height:1.72;
+  color:var(--ink);max-width:56ch}
+.rv-carta-txt::first-letter{float:left;font-family:var(--display);font-size:4.6rem;line-height:.78;
+  padding:.06em .1em 0 0;color:var(--accent)}
+.rv-sumario{border-top:2px solid var(--ink);padding-top:var(--s3)}
+.rv-sumario-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);
+  padding-bottom:var(--s3)}
+.rv-sumario-head .meta{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.rv-indice .card-index{grid-template-columns:2.2rem 1fr;padding:var(--s3) 0}
+.rv-indice .card-index .num{font-size:1.15rem;color:var(--muted);font-family:var(--text);
+  letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.rv-indice .card-index h3{font-size:1.05rem;font-weight:500;line-height:1.3}
+.rv-indice .card-index p{display:none}
+.rv-mas{display:inline-block;margin-top:var(--s3);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent)}
+
+/* ---------------------------------------------------- cuerpo asimétrico */
+.rv-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:clamp(2rem,5vw,4.5rem);
+  align-items:start;margin-top:var(--s5)}
+.rv-principal{min-width:0}
+.rv-lateral{display:grid;gap:var(--s5);align-content:start;position:sticky;top:1.5rem}
+.bloque-head{border-bottom:1px solid var(--ink);padding-bottom:.5rem;margin-bottom:var(--s4)}
+.bloque-head h2{font-size:1.02rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.bloque-head .firma,.bloque-head .mas{font-size:.64rem;letter-spacing:.16em}
+.mas-leido .bloque-head h2{letter-spacing:.16em;font-size:.86rem}
+.mas-leido .rank li{grid-template-columns:2rem 1fr;border-bottom:1px solid var(--line);padding:.7rem 0}
+.mas-leido .rank li::before{font-size:.9rem;color:var(--muted);font-family:var(--text)}
+.mas-leido .rank a{font-size:.92rem;line-height:1.35}
+
+/* reportajes: la primera nota ocupa el ancho, foto a la izquierda */
+.rv-reportajes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--s5) var(--s4)}
+.rv-reportajes-grid .card h3{font-size:1.28rem;font-weight:500;line-height:1.22}
+.rv-reportajes-grid .card p{font-family:var(--display);font-size:.98rem;line-height:1.5}
+.rv-reportajes-grid .card:first-child{grid-column:1/-1}
+.rv-reportajes-grid .card:first-child a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:var(--s2) var(--s4);align-items:start}
+.rv-reportajes-grid .card:first-child .ph{grid-row:1/span 4;margin:0;aspect-ratio:4/3}
+.rv-reportajes-grid .card:first-child h3{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.12}
+.rv-reportajes-grid .card:first-child p{font-size:1.02rem}
+.rv-reportajes-grid .card:first-child .kicker{align-self:end}
+
+/* cita a página completa: sangra al margen izquierdo */
+.rv-cita-pagina{margin:var(--s5) 0 var(--s5) calc(-1 * var(--gutter));
+  padding:clamp(2rem,5vw,4rem) clamp(1.4rem,6vw,5rem);
+  background:var(--ink);color:var(--bg);display:grid;gap:var(--s4);justify-items:start}
+.rv-cita-pagina p{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.16;
+  letter-spacing:-.015em;max-width:34ch;text-wrap:balance}
+.rv-cita-pagina cite{font-family:var(--text);font-style:normal;font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.62)}
+.rv-cita-pagina cite::before{content:"";display:inline-block;width:2.2rem;height:1px;background:currentColor;
+  vertical-align:middle;margin-right:.7rem}
+
+/* crónica: listas con aire, sin cajas */
+.rv-cronica .grid-fila-horizontal,.rv-cronica .grid-solo-texto{grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--s4) var(--s5)}
+.rv-cronica .card-horizontal,.rv-cronica .card-row,.rv-cronica .card-text{border-top:0;padding-top:0}
+.rv-cronica .card-horizontal a,.rv-cronica .card-row a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--s3);
+  align-items:start}
+.rv-cronica .card-horizontal .ph,.rv-cronica .card-row .ph{aspect-ratio:1;width:100%;height:auto;margin:0;min-width:0;overflow:hidden}
+.rv-cronica .card-horizontal h3,.rv-cronica .card-row h3,.rv-cronica .card-text h3{font-size:1.14rem;font-weight:500;
+  line-height:1.26;margin:.15rem 0 .3rem}
+.rv-cronica .card-text{border-top:1px solid var(--line);padding-top:var(--s3)}
+.rv-cronica .grid-indice-numerado{grid-template-columns:1fr}
+.rv-cronica .card-index{border-bottom:1px solid var(--line);padding:var(--s3) 0}
+.rv-cronica .card .kicker{font-size:.62rem;letter-spacing:.18em}
+
+/* lateral */
+.rv-indice-secciones .bloque-head{border-bottom:1px solid var(--ink)}
+.rv-secciones{list-style:none;margin:0;padding:0}
+.rv-secciones a{display:grid;grid-template-columns:2.2rem 1fr;align-items:baseline;
+  padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.rv-secciones .i{font-size:.68rem;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
+.rv-secciones a:hover{color:var(--accent)}
+.rv-firma-caja{border-top:1px solid var(--line);padding-top:var(--s3);display:grid;gap:var(--s2)}
+.rv-firma-caja p{font-family:var(--display);font-size:1rem;line-height:1.5;color:var(--ink)}
+.rv-firma-caja a{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--line);width:max-content;padding-bottom:.15rem}
+
+/* ---------------------------------------------------- opinión y boletín */
+.bloque-opinion{background:transparent;border-top:1px solid var(--ink);border-bottom:0;
+  padding:var(--s5) 0 var(--s4);margin-top:var(--s5)}
+.bloque-opinion .bloque-head h2{font-size:1.02rem;letter-spacing:.16em;text-transform:uppercase}
+.grid-opinion{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.card-quote{border-top:1px solid var(--line);padding-top:var(--s3)}
+.card-quote blockquote{font-size:1.32rem;line-height:1.28;font-style:normal;letter-spacing:-.01em}
+.card-quote .autor{font-size:.66rem;letter-spacing:.18em;color:var(--accent)}
+.boletin{background:transparent;border-top:2px solid var(--ink);border-bottom:0;padding:var(--s5) 0;
+  grid-template-columns:minmax(0,1fr) minmax(280px,.75fr);gap:var(--s5)}
+.boletin h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:400;letter-spacing:-.02em}
+.boletin-form input{border:0;border-bottom:1px solid var(--ink);background:transparent;padding:.7rem 0;min-width:0}
+.boletin-form button{background:var(--ink);color:var(--bg);padding:.75rem 1.2rem;letter-spacing:.14em}
+
+/* ---------------------------------------------------- portada de sección */
+.sec-cab{border-bottom:2px solid var(--ink);padding-bottom:var(--s3)}
+.sec-cab h1{font-size:clamp(2.1rem,4.6vw,3.6rem);letter-spacing:-.03em;line-height:1}
+.sec-cab p{font-family:var(--display);font-size:1.06rem;max-width:54ch;color:var(--muted)}
+.sec-cab .kicker{letter-spacing:.2em;color:var(--accent)}
+
+/* ---------------------------------------------------- nota (lectura lenta) */
+.art-shell{max-width:720px}
+.art-head h1{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.03em}
+.art-deck{font-family:var(--display);font-size:1.22rem;line-height:1.55;max-width:54ch}
+.art-meta{border-top:1px solid var(--line);border-bottom:0;padding:.8rem 0 0;letter-spacing:.04em}
+.art-fig .ph{aspect-ratio:4/3}
+.art-fig figcaption,.art-body figcaption{font-size:.74rem;color:var(--muted);margin-top:.6rem;
+  border-top:1px solid var(--line);padding-top:.4rem;max-width:60ch}
+.art-body{font-family:var(--display);font-size:1.14rem;line-height:1.78;max-width:62ch}
+.art-body p{margin-bottom:1.3rem}
+.art-body p:first-of-type::first-letter{font-size:3.9rem;line-height:.78;color:var(--accent);
+  padding:.1em .1em 0 0}
+.art-body h2{font-size:1.62rem;margin:2.2rem 0 .8rem;letter-spacing:-.02em;font-weight:500}
+.art-body blockquote{border-left:0;border-top:2px solid var(--ink);border-bottom:0;
+  padding:var(--s3) 0;margin:var(--s5) 0;font-size:1.5rem;font-style:normal;line-height:1.28;
+  max-width:44ch}
+.art-share a{border:1px solid var(--line);letter-spacing:.12em;color:var(--muted)}
+.grid-relacionadas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+
+@media (max-width:1080px){
+  .hero-3col,.hero-overlay,.hero-revista{grid-template-columns:minmax(0,1fr)}
+  .hero-revista .hero-img .ph{aspect-ratio:16/10}
+  .hero-revista{align-items:start}
+  .rv-cuerpo{grid-template-columns:minmax(0,1fr)}
+  .rv-lateral{position:static;grid-template-columns:1fr 1fr;gap:var(--s4);
+    border-top:1px solid var(--line);padding-top:var(--s3)}
+  .rv-carta{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .hero-3col .hero-col{border-top:1px solid var(--line);padding-top:var(--s3)}
+  .rv-reportajes-grid{grid-template-columns:minmax(0,1fr)}
+  .rv-reportajes-grid .card:first-child a{grid-template-columns:minmax(0,1fr)}
+  .rv-reportajes-grid .card:first-child .ph{grid-row:auto}
+}
+@media (max-width:720px){
+  .rv-edicion{gap:.5rem var(--s2);font-size:.62rem;letter-spacing:.14em}
+  .rv-region{margin-left:0;width:100%}
+  .rv-lateral,.rv-cronica .grid-fila-horizontal,.rv-cronica .grid-solo-texto,
+  .grid-opinion,.grid-relacionadas{grid-template-columns:minmax(0,1fr)}
+  .rv-cita-pagina{margin-left:0;margin-right:0;padding:var(--s4) var(--s3)}
+  .rv-carta-txt::first-letter{font-size:3.4rem}
+  .rv-cronica .card-horizontal a{grid-template-columns:88px minmax(0,1fr)}
+  .art-body{font-size:1.05rem}
+  .boletin{grid-template-columns:minmax(0,1fr)}
+}

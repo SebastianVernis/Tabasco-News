@@ -1,0 +1,208 @@
+/* Arquetipo: Agencia de noticias
+   Teletipo: cinta negra de apertura, línea de servicio, cable a dos columnas
+   con etiqueta y hora en cada despacho, miniaturas en gris. Densidad máxima. */
+
+:root{
+  --radius:0px;
+  --head-case:uppercase;
+  --head-track:.07em;
+  --head-rule:1px;
+}
+body{--ag-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;background:var(--bg)}
+main img{filter:grayscale(1) contrast(1.04)}
+
+/* ---------------------------------------------------------- cinta */
+main .ticker{background:var(--ink);border-top:3px solid var(--accent);border-bottom:1px solid var(--ink);
+  margin-bottom:0;padding:.15rem 0}
+main .ticker-label{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;
+  font-size:.64rem;letter-spacing:.18em;padding:.5rem .85rem}
+main .ticker-track{background:var(--ink);-webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent)}
+main .ticker-items{font-family:var(--ag-mono);font-size:.78rem;letter-spacing:.02em;text-transform:uppercase;
+  animation-duration:52s}
+main .ticker-items a{color:var(--bg)}
+main .ticker-items a:hover{color:var(--accent)}
+
+.ag-dateline{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.45rem 0 .5rem;
+  border-bottom:1px solid var(--line);margin-bottom:1.1rem;font-family:var(--ag-mono);
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ag-servicio{background:var(--ink);color:var(--bg);padding:.22rem .5rem;font-weight:700;letter-spacing:.14em}
+.ag-cierre{margin-left:auto;color:var(--ink);border:1px solid var(--line);padding:.12rem .45rem;
+  font-variant-numeric:tabular-nums}
+
+/* ---------------------------------------------------------- apertura */
+.hero{margin-bottom:1.3rem;padding-bottom:1rem;border-bottom:1px solid var(--ink)}
+.hero h1{font-size:clamp(1.6rem,3.2vw,2.65rem);line-height:1.05;letter-spacing:-.018em;max-width:26ch}
+.hero .lead-txt{gap:.45rem}
+.hero .lead-txt p{font-size:.92rem;line-height:1.5;color:var(--muted);max-width:62ch}
+.hero .kicker{background:var(--ink);color:var(--bg);padding:.16rem .45rem;font-size:.58rem;
+  letter-spacing:.16em;width:max-content}
+.hero .byline{font-family:var(--ag-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+.hero-overlay .slot-lead{min-height:clamp(230px,32vh,340px);padding:1.1rem}
+.hero-overlay .slot-lead h1{font-size:clamp(1.5rem,3vw,2.25rem)}
+.hero-overlay .slot-lead .kicker{background:var(--accent);color:var(--accent-ink)}
+.hero-overlay .slot-lead p{font-size:.88rem}
+.hero-overlay .hero-side{border-left:1px solid var(--line);padding-left:1.1rem}
+.hero-side .card-row{grid-template-columns:44px minmax(0,1fr);gap:.55rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.hero-side .card-row h3{font-size:.88rem;line-height:1.24;margin:.1rem 0 .15rem}
+.hero-side .card-row .meta{font-family:var(--ag-mono);font-size:.6rem;text-transform:uppercase}
+.side-head{font-family:var(--ag-mono);font-size:.58rem;letter-spacing:.16em;color:var(--ink);
+  border-bottom:2px solid var(--ink);padding-bottom:.35rem}
+.hero-lead2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.hero-3col{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr)}
+.hero-3col .hero-col{border-left:1px solid var(--line);padding-left:1rem;gap:.55rem}
+.hero-revista{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+.hero-revista h1{font-size:clamp(1.6rem,3.1vw,2.45rem)}
+.hero-revista .hero-img .ph{aspect-ratio:3/2}
+.hero-revista .hero-copy{gap:.55rem}
+.hero-revista .hero-more{font-family:var(--ag-mono);font-size:.62rem;letter-spacing:.14em;color:var(--accent)}
+.hero-numeros .hero-head{border-bottom:2px solid var(--ink);padding-bottom:.4rem}
+.hero-numeros h2{font-family:var(--text);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.hero-numeros [data-slot="numeros"]{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;margin-top:.2rem}
+.hero-numeros .card-index{padding:.5rem 0;border-bottom:1px solid var(--line);grid-template-columns:1.7rem minmax(0,1fr)}
+.hero-numeros .card-index .num{font-family:var(--ag-mono);font-size:.72rem;font-weight:700;color:var(--ink)}
+.hero-numeros .card-index h3{font-size:1rem;line-height:1.24}
+.hero-numeros .card-index p{font-size:.8rem;line-height:1.42;margin-top:.15rem}
+
+/* ---------------------------------------------------------- retícula */
+.ag-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:1.8rem}
+.ag-lado{border-left:1px solid var(--line);padding-left:1.2rem;display:grid;gap:1.4rem;align-content:start}
+
+.bloque-head{border-bottom:2px solid var(--ink);align-items:baseline;padding-bottom:.35rem;margin-bottom:.7rem}
+.bloque-head h2{font-family:var(--text);font-size:.72rem;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;line-height:1.2}
+.bloque-head .mas,.bloque-head .firma{font-family:var(--ag-mono);font-size:.58rem;letter-spacing:.12em}
+.ag-nota{font-family:var(--ag-mono);font-size:.62rem;letter-spacing:.04em;color:var(--muted);
+  margin-bottom:.3rem;line-height:1.5}
+
+/* cable a dos columnas */
+.ag-cable-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ag-cable-grid .card-row{grid-template-columns:58px minmax(0,1fr);gap:.6rem;align-items:start;
+  padding:.55rem 0;border-bottom:1px solid var(--line)}
+.ag-cable-grid .card-row:nth-child(odd){padding-right:1.2rem;border-right:1px solid var(--line)}
+.ag-cable-grid .card-row:nth-child(even){padding-left:1.2rem}
+.ag-cable-grid .card-row .ph{aspect-ratio:1/1;width:44px;filter:grayscale(1) contrast(1.05);margin:0}
+/* sin foto no se simula foto: el hueco queda como marca de télex */
+.ag-cable-grid .card-row .ph:not(:has(img)) .ph-vacia-txt{font-size:0;border:0;padding:0}
+.ag-cable-grid .card-row .ph:not(:has(img))::after{content:"—";position:relative;z-index:1;
+  font-family:var(--ag-mono);font-size:.72rem;color:var(--muted)}
+/* sin material gráfico no se deja un hueco: la nota va sin foto */
+.hero .ph:not(:has(img)),.grid-imagen-arriba .card .ph:not(:has(img)),
+.ag-doble .ph:not(:has(img)),.grid-relacionadas .ph:not(:has(img)){display:none}
+.ag-cable-grid .card-row>div{display:grid;grid-template-columns:minmax(0,1fr) 4.6rem;gap:0 .5rem;align-items:baseline}
+.ag-cable-grid .card-row .kicker{order:1;font-size:.56rem;letter-spacing:.14em;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-cable-grid .card-row .meta{order:2;font-family:var(--ag-mono);font-size:.6rem;letter-spacing:0;
+  text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;
+  text-align:right;justify-self:end}
+.ag-cable-grid .card-row h3{order:3;grid-column:1/-1;font-size:.95rem;line-height:1.24;
+  font-family:var(--display);margin:.12rem 0 0;letter-spacing:-.005em}
+.ag-cable-grid .card-row h3 a:hover{color:var(--accent)}
+.ag-cable-grid .card-row p{display:none}
+
+/* listas de sección, sin foto */
+.ag-doble{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
+.ag-doble>div+div{border-left:1px solid var(--line);padding-left:1.4rem}
+.ag-lista{display:grid}
+.ag-lista .card-text{border-top:0;border-bottom:1px solid var(--line);padding:.42rem 0}
+.ag-lista .card-text .kicker{font-size:.54rem;letter-spacing:.14em}
+.ag-lista .card-text h3{font-size:.93rem;line-height:1.24;margin:.1rem 0 .1rem;font-family:var(--display)}
+.ag-lista .card-text p{display:none}
+.ag-lista .card-text .meta{font-family:var(--ag-mono);font-size:.58rem;text-transform:uppercase;margin-top:0}
+
+/* banda de servicio */
+.ag-banda{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--ink);margin:0 0 1.7rem}
+.ag-banda>div{padding:.9rem 1.1rem;border-left:1px solid var(--line)}
+.ag-banda>div:first-child{border-left:0;padding-left:0}
+.ag-banda-k{display:block;font-family:var(--ag-mono);font-size:.54rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted)}
+.ag-banda strong{display:block;font-family:var(--display);font-size:clamp(1.05rem,1.7vw,1.4rem);
+  line-height:1.1;letter-spacing:-.01em;margin:.25rem 0 .3rem}
+.ag-banda div>span:last-child{display:block;font-size:.74rem;line-height:1.45;color:var(--muted)}
+
+/* lateral */
+.rank li{padding:.42rem 0;grid-template-columns:1.4rem minmax(0,1fr)}
+.rank li::before{font-family:var(--ag-mono);font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rank a{font-size:.84rem;line-height:1.3}
+.ag-mesa .bloque-head{border-bottom:1px solid var(--ink)}
+.ag-mesa ul{list-style:none;margin:0;padding:0}
+.ag-mesa li{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;
+  border-bottom:1px dotted var(--line);padding:.38rem 0;font-size:.8rem}
+.ag-mesa li span{font-family:var(--ag-mono);font-size:.62rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* opinión y boletín */
+.bloque-opinion{background:var(--band);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:1.2rem 0;margin-bottom:1.7rem}
+.bloque-opinion .bloque-head{border-bottom:1px solid var(--ink)}
+.grid-opinion{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.4rem}
+.card-quote{border-top:1px solid var(--line);padding-top:.55rem}
+.card-quote blockquote{font-style:normal;font-size:1rem;line-height:1.36}
+.card-quote .autor{font-family:var(--ag-mono);font-size:.56rem;letter-spacing:.12em;margin-top:.45rem}
+.boletin{background:var(--ink);color:var(--bg);border-top:3px solid var(--accent);padding:1.3rem 1.2rem;
+  margin:0 0 1.8rem;align-items:center;gap:1.2rem}
+.boletin h2{color:var(--bg);font-size:clamp(1.05rem,1.8vw,1.4rem);text-transform:uppercase;
+  letter-spacing:.01em;line-height:1.15}
+.boletin p{color:var(--bg);opacity:.75;font-size:.82rem;margin-top:.3rem}
+.boletin-form input{background:var(--bg);color:var(--ink);border:1px solid var(--bg);border-radius:0;
+  font-family:var(--ag-mono);font-size:.8rem}
+.boletin-form button{background:var(--accent);color:var(--accent-ink);letter-spacing:.12em}
+
+/* artículo: nota de agencia */
+.art-shell{max-width:720px}
+.art-kicker{background:var(--ink);color:var(--bg);font-size:.58rem;letter-spacing:.18em;padding:.28rem .55rem}
+.art-head h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.06;letter-spacing:-.015em}
+.art-deck{font-size:1.02rem;line-height:1.5;max-width:60ch}
+.art-meta{font-family:var(--ag-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;
+  border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:.5rem 0}
+.art-fig .ph{aspect-ratio:3/2}
+.art-fig figcaption{font-family:var(--ag-mono);font-size:.64rem;letter-spacing:.02em}
+.art-body{font-size:1rem;line-height:1.68;max-width:64ch}
+.art-body p{margin-bottom:.95rem}
+.art-body p:first-of-type::first-letter{float:none;font-family:inherit;font-size:inherit;
+  line-height:inherit;color:inherit;padding:0}
+.art-body h2{font-family:var(--text);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  margin:1.8rem 0 .5rem;padding-bottom:.35rem;border-bottom:1px solid var(--ink)}
+.art-body h3{font-size:1.05rem;margin:1.3rem 0 .35rem}
+.art-body blockquote{border-left:3px solid var(--accent);font-style:normal;font-size:1.1rem;
+  padding:.5rem 0 .5rem 1rem;margin:1.3rem 0}
+.art-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.art-share a{font-family:var(--ag-mono);font-size:.62rem;letter-spacing:.1em;border-radius:0}
+.art-relacionadas h2{font-family:var(--text);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:2px solid var(--ink);padding-bottom:.4rem}
+.grid-relacionadas{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.2rem}
+.grid-relacionadas .card h3{font-size:.95rem;line-height:1.25}
+.art-estado{font-family:var(--ag-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:2.5rem 0}
+
+/* sección */
+.sec-cab{border-bottom:2px solid var(--ink);padding-bottom:.7rem}
+.sec-cab h1{font-size:clamp(1.6rem,3.2vw,2.4rem);letter-spacing:-.015em}
+.sec-cab p{font-size:.86rem;max-width:56ch}
+
+@media (max-width:1080px){
+  .ag-cuerpo{grid-template-columns:1fr;gap:1.4rem}
+  .ag-lado{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1.1rem;
+    grid-template-columns:1fr 1fr;gap:1.2rem}
+  .hero-3col .hero-col{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:.7rem}
+  .hero-revista .hero-img .ph{aspect-ratio:16/9}
+  .ag-banda>div{padding:.8rem .9rem}
+}
+@media (max-width:720px){
+  .ag-dateline{gap:.5rem;font-size:.56rem}
+  .ag-cierre{margin-left:0}
+  .ag-cable-grid{grid-template-columns:1fr}
+  .ag-cable-grid .card-row:nth-child(odd){padding-right:0;border-right:0}
+  .ag-cable-grid .card-row:nth-child(even){padding-left:0}
+  .ag-doble{grid-template-columns:1fr;gap:1.2rem}
+  .ag-doble>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1rem}
+  .ag-banda{grid-template-columns:1fr}
+  .ag-banda>div{border-left:0;border-top:1px solid var(--line);padding:.8rem 0}
+  .ag-banda>div:first-child{border-top:0}
+  .ag-lado{grid-template-columns:1fr}
+  .hero-numeros [data-slot="numeros"]{grid-template-columns:1fr}
+  .grid-opinion{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(1.5rem,6.6vw,2.1rem)}
+  .boletin{padding:1.1rem}
+  .grid-relacionadas{grid-template-columns:1fr}
+  main .ticker-items{animation-duration:34s}
+}

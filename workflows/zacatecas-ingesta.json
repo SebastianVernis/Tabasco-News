@@ -1,0 +1,446 @@
+{
+ "id": "a0a9cc82-1983-42d5-b43b-7333a3b95c84",
+ "versionId": "bbae1fd1-2218-44cd-999d-c01d33926a58",
+ "name": "Zacatecas — Ingesta RSS (50 sitios)",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 8,12,16,20 * * *"
+      }
+     ]
+    }
+   },
+   "id": "a003b193-c691-4413-9c57-5232c8f86c84",
+   "name": "4 veces al día (8/12/16/20)",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    240,
+    624
+   ]
+  },
+  {
+   "id": "ae2396ef-d610-497c-9dd0-6ce9b3f264c3",
+   "name": "Fuentes RSS",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -460,
+    160
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "jsCode": "return [\n  {json: {FEED_URL: \"https://www.zacatecas.gob.mx/rss\", NOMBRE: \"Gobierno de Zacatecas\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://laparednoticias.com/feed/\", NOMBRE: \"La Pared\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://noticiaszacatecas.com/feed/\", NOMBRE: \"Noticias Zacatecas\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://news.google.com/rss/search?q=Zacatecas&hl=es-419&gl=MX&ceid=MX:es-419\", NOMBRE: \"Google News — Zacatecas\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://news.google.com/rss/search?q=Fresnillo%20Zacatecas&hl=es-419&gl=MX&ceid=MX:es-419\", NOMBRE: \"Google News — Fresnillo\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://news.google.com/rss/search?q=Jerez%20Zacatecas&hl=es-419&gl=MX&ceid=MX:es-419\", NOMBRE: \"Google News — Jerez\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://news.google.com/rss/search?q=Guadalupe%20Zacatecas&hl=es-419&gl=MX&ceid=MX:es-419\", NOMBRE: \"Google News — Guadalupe\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://news.google.com/rss/search?q=Sombrerete%20Zacatecas&hl=es-419&gl=MX&ceid=MX:es-419\", NOMBRE: \"Google News — Sombrerete\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://news.google.com/rss/search?q=R%C3%ADo%20Grande%20Zacatecas&hl=es-419&gl=MX&ceid=MX:es-419\", NOMBRE: \"Google News — Río Grande\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://news.google.com/rss/search?q=Villanueva%20Zacatecas&hl=es-419&gl=MX&ceid=MX:es-419\", NOMBRE: \"Google News — Villanueva\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://news.google.com/rss/search?q=Tlaltenango%20Zacatecas&hl=es-419&gl=MX&ceid=MX:es-419\", NOMBRE: \"Google News — Tlaltenango\", CATEGORIA: \"LOCAL\", MAX_ARTICLES: 1}},\n  {json: {FEED_URL: \"https://www.jornada.com.mx/rss/edicion.xml\", NOMBRE: \"La Jornada\", CATEGORIA: \"NACIONAL\", MAX_ARTICLES: 1}}\n];"
+   }
+  },
+  {
+   "parameters": {
+    "url": "={{ $json.FEED_URL }}",
+    "options": {
+     "ignoreSSL": true
+    }
+   },
+   "id": "99fe6d49-271e-4685-ae80-7f3b6c605b23",
+   "name": "Leer RSS",
+   "type": "n8n-nodes-base.rssFeedRead",
+   "typeVersion": 1.2,
+   "position": [
+    912,
+    624
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "const fuentes = $('Fuentes RSS').all();\nconst counts = {};\nconst out = [];\nfunction feedOf(it) {\n  const p = it.pairedItem;\n  let idx = null;\n  if (p && typeof p === 'object' && typeof p.item === 'number') idx = p.item;\n  else if (typeof p === 'number') idx = p;\n  if (idx !== null && fuentes[idx]) return fuentes[idx].json || {};\n  try { return $('Fuentes RSS').item.json || {}; } catch (e) { return null; }\n}\nfor (const it of $input.all()) {\n  const j = it.json;\n  const feed = feedOf(it);\n  if (feed) {\n    const key = feed.FEED_URL || 'x';\n    const cap = Number(feed.MAX_ARTICLES || 1);\n    counts[key] = (counts[key] || 0) + 1;\n    if (counts[key] > cap) continue;\n  }\n  out.push({ json: {\n    title: j.title,\n    link: j.link,\n    rawContent: j['content:encoded'] || j.content || j.contentSnippet || j.description || '',\n    imageUrl: (j.enclosure && j.enclosure.url) || ((String(j['content:encoded'] || j.content || '').match(/<img[^>]+src=[\"']([^\"']+)/i) || [])[1] || ''),\n    categories: Array.isArray(j.categories) ? j.categories : [],\n    feedTargetSites: (feed && feed.TARGET_SITES) || '',\n    feedCategory: ((feed && feed.CATEGORIA) || 'LOCAL').toUpperCase(),\n    feedName: (feed && (feed.NOMBRE || feed.FEED_URL)) || '',\n    REGION: ((feed && feed.REGION) || '').trim(),\n    feedAlcance: ((feed && feed.ALCANCE) || '').trim()\n  }});\n}\nreturn out;"
+   },
+   "id": "07427f76-2f98-483e-a9d3-b1a184333ca3",
+   "name": "Enriquecer con la fuente",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1136,
+    624
+   ]
+  },
+  {
+   "parameters": {
+    "maxItems": 12
+   },
+   "id": "2ed50eb2-17b8-4b33-be02-afd9c39633f0",
+   "name": "Tope por corrida",
+   "type": "n8n-nodes-base.limit",
+   "typeVersion": 1,
+   "position": [
+    1360,
+    704
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "function stripHtml(html) {\n  if (!html) return '';\n  let t = String(html)\n    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')\n    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n    .replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\")\n    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')\n    .replace(/\\s+/g, ' ').trim();\n  return t;\n}\nconst out = [];\nfor (const it of $input.all()) {\n  const j = it.json;\n  const text = stripHtml(j.rawContent);\n  const title = (j.title || '').trim();\n  out.push({ json: {\n    title,\n    content: text,\n    excerpt: text.substring(0, 200),\n    imageUrl: j.imageUrl || '',\n    category: (j.feedCategory || 'NACIONAL').toUpperCase(),\n    targetSites: j.feedTargetSites || '',\n    sourceUrl: j.link || '',\n    feedName: j.feedName || '',\n    REGION: (j.REGION || '').trim(),\n    feedAlcance: (j.feedAlcance || '').trim()\n  }});\n}\nreturn out;"
+   },
+   "id": "5be95580-4f04-479a-b54d-4bacab25de5b",
+   "name": "Limpiar nota",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    912,
+    432
+   ]
+  },
+  {
+   "id": "2ff68a22-a2fd-4450-b839-2ae01bed3851",
+   "name": "Deduplicar por origen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -40,
+    0
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "jsCode": "// Antiduplicado real: el CMS guarda SOURCE_URL y aqui se descartan las notas\n// cuya URL de origen ya se publico. Evita gastar el modelo en repetidas.\nconst res = await this.helpers.httpRequest({\n  url: 'https://zacatecas-cms.zacatecas-cms.workers.dev/api/articles/meta/sources',\n  json: true,\n});\nconst vistos = new Set((res.sources || []).map((s) => String(s).trim()));\nreturn $input.all().filter((it) => {\n  const u = String(it.json.sourceUrl || '').trim();\n  return u && !vistos.has(u);\n});\n"
+   }
+  },
+  {
+   "parameters": {
+    "text": "={{ JSON.stringify($json).slice(0, 12000) }}",
+    "schemaType": "fromJson",
+    "jsonSchemaExample": "{\n \"data\": {\n  \"TITULO\": \"Titulo directo de la nota\",\n  \"DESCRIPCION\": \"Resumen de una o dos frases\",\n  \"CONTENIDO\": \"Cuerpo completo en 4 a 6 parrafos\",\n  \"SLUG\": \"titulo-directo-de-la-nota\",\n  \"CATEGORIA\": \"NACIONAL\",\n  \"ANGULO_LOCAL\": \"\"\n }\n}",
+    "options": {
+     "systemPromptTemplate": "Eres editor de una red de 50 medios locales de Zacatecas, Zacatecas. Recibes una nota de una fuente externa y la reescribes para publicarla.\n\nREGLAS DE REDACCIÓN (obligatorias):\n- Escribe en espanol de Mexico, tono neutral, 4 a 6 parrafos, entre 350 y 600 palabras.\n- NO copies frases completas del original: parafrasea. No dejes marcas de agua, URLs, firmas, \"Leer mas\", ni menciones a otros medios.\n- NO inventes datos, cifras, nombres, cargos ni citas que no aparezcan en el texto. Si falta un dato, se omite.\n- El titulo debe ser directo, de 40 a 90 caracteres, sin clickbait y sin mayusculas sostenidas.\n- La descripcion es un resumen de una o dos frases (maximo 200 caracteres).\n- El slug va en minusculas, sin acentos, sin signos, con guiones entre palabras.\n- CATEGORIA debe ser una de: NACIONAL, POLITICA, ECONOMIA, SEGURIDAD, MUNICIPIOS, DEPORTES, CULTURA, TURISMO, INTERNACIONAL.\n\nREGLA DEL VINCULO LOCAL (critica):\n- Solo escribe ANGULO_LOCAL si el texto menciona explicitamente Zacatecas, Zacatecas, un municipio yucateco o un hecho que ocurre ahi. En ese caso resume en una frase el impacto local.\n- Si la nota es nacional o internacional sin relacion verificable con Zacatecas, deja ANGULO_LOCAL como cadena vacia y no agregues contexto local inventado.\n\nDevuelve exactamente el JSON del esquema, sin texto adicional."
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+   "typeVersion": 1.2,
+   "position": [
+    1584,
+    432
+   ],
+   "id": "d151ba8e-e3fd-4dbb-8c39-bae03cfe2276",
+   "name": "Parafrasear (Zacatecas)",
+   "retryOnFail": true,
+   "maxTries": 2,
+   "executeOnce": false,
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": false,
+   "waitBetweenTries": 4000
+  },
+  {
+   "position": [
+    1664,
+    656
+   ],
+   "id": "1da86eff-e91b-4f01-9328-acf4c1135b5c",
+   "name": "Modelo (OmniRoute)",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "value": "privado",
+     "mode": "id"
+    },
+    "options": {
+     "maxTokens": 1800
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "CLpFORlkeA8FLYCp",
+     "name": "OmniRoute gateway"
+    }
+   }
+  },
+  {
+   "id": "33cb7fb3-c1e2-4760-ae0e-5dca57291050",
+   "name": "Reparto a 50 sitios",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -200,
+    420
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "jsCode": "// Cada nota se reparte entre 4 sitios en rotacion. Con 4 corridas al dia (8/12/16/20)\n// y 12 notas por corrida el techo es ~3.9 notas por sitio al dia.\nconst SLUGS = [\"zacatecasaldia\", \"ciudadbufa\", \"cronicazacatecas\", \"elpuntozacatecano\", \"vozcantera\", \"pulsozacatecano\", \"miradorzacatecano\", \"tribunacentral\", \"reportezacatecas\", \"canterarosada\", \"zacatecascultural\", \"plazabufa\", \"fresnilloaldia\", \"sombrereteinforma\", \"riograndenoticias\", \"nortezacatecano\", \"miguelauzahoy\", \"villadecosnoticias\", \"juanaldamahoy\", \"realminero\", \"jerezdigital\", \"villanuevainforma\", \"tlaltenangohoy\", \"jalpaaldia\", \"canonjuchipila\", \"surzacatecano\", \"monteescobedoinforma\", \"susticacanhoy\", \"concepciondeloro\", \"mazapilnoticias\", \"pinosaldia\", \"ojocalientehoy\", \"luismoyanoticias\", \"villagonzalezortega\", \"orientezacatecano\", \"valparaisozacatecas\", \"teulgonzalez\", \"atolinganoticias\", \"canchazacatecana\", \"tabascodigital\", \"santamariadepaz\", \"ponientezacatecano\", \"sierrafrianoticias\", \"sierramorones\", \"mezcalzacatecano\", \"minaeden\", \"guadalupeinforma\", \"conurbadazacatecana\", \"vetagrandenoticias\", \"plazadelaplata\"];\nconst POR_NOTA = 4;\nconst corrida = Math.floor(Date.now() / (2 * 3600 * 1000));\nconst CATEGORIAS = {\n  SEGURIDAD: 'POLICÍA', POLICIA: 'POLICÍA', POLITICA: 'POLÍTICA',\n  ECONOMIA: 'ECONOMÍA', DEPORTES: 'DEPORTES', CULTURA: 'CULTURA',\n  TURISMO: 'TURISMO', NACIONAL: 'NACIONAL', INTERNACIONAL: 'INTERNACIONAL',\n  ENTRETENIMIENTO: 'ENTRETENIMIENTO', MUNICIPIOS: 'NACIONAL',\n};\nconst fuentes = $('Limpiar nota').all();\nconst salida = [];\n$input.all().slice(0, 12).forEach((item, i) => {\n  const resp = item.json.output || item.json;\n  const crudo = (resp && resp.data) ? resp.data : resp;\n  const titulo = (crudo.TITULO || crudo.TITULO_PARAFRASEADO || '').trim();\n  const cuerpo = (crudo.CONTENIDO || crudo.CONTENIDO_PARAFRASEADO || '').trim();\n  if (!titulo || cuerpo.length < 320) return;\n  const origen = (fuentes[i] || {}).json || {};\n  const destino = [];\n  for (let n = 0; n < POR_NOTA; n++) {\n    destino.push(SLUGS[(corrida * POR_NOTA + i * POR_NOTA + n) % SLUGS.length]);\n  }\n  const cat = (crudo.CATEGORIA || 'NACIONAL').toUpperCase().trim();\n  salida.push({ json: { articles: [{\n    title: titulo,\n    slug: (crudo.SLUG || '').trim() || undefined,\n    content: cuerpo,\n    excerpt: (crudo.DESCRIPCION || '').slice(0, 300),\n    category: CATEGORIAS[cat] || 'NACIONAL',\n    author: 'Redacción',\n    imageUrl: origen.imageUrl || '',\n    sites: destino,\n    sourceUrl: origen.sourceUrl || '',\n  }] } });\n});\nreturn salida;\n"
+   }
+  },
+  {
+   "id": "1689a87b-6420-4319-bc03-6867212fbde8",
+   "name": "Publicar en el CMS",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    20,
+    420
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://zacatecas-cms.zacatecas-cms.workers.dev/api/articles/bulk",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { articles: $json.articles } }}",
+    "options": {
+     "response": {},
+     "timeout": 30000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "ZZacatecasCms01",
+     "name": "Zacatecas CMS (Bearer)"
+    }
+   }
+  },
+  {
+   "id": "2000761d-793c-43a7-836b-01037eb49130",
+   "name": "¿Publicó?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    240,
+    420
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "d10fb1eb-0109-4a6d-a454-0d8c0ad8af9d",
+       "leftValue": "={{ $json.inserted }}",
+       "rightValue": 0,
+       "operator": {
+        "type": "number",
+        "operation": "gt"
+       }
+      }
+     ],
+     "combinator": "and"
+    }
+   }
+  },
+  {
+   "id": "ca37fc01-f536-4892-8fcb-e6761e8712e8",
+   "name": "Aviso de fallo",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    460,
+    580
+   ],
+   "parameters": {
+    "chatId": "7981562475",
+    "text": "=Ingesta Zacatecas: {{ $json.errors ? JSON.stringify($json.errors).slice(0,400) : \"sin notas publicadas\" }}",
+    "additionalFields": {}
+   },
+   "credentials": {
+    "telegramApi": {
+     "id": "53W632fSSNwofwLF",
+     "name": "Telegram account"
+    }
+   }
+  },
+  {
+   "id": "cc683b7d-a666-4fa0-bffa-c5814860a452",
+   "name": "Ejecutar manual",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    -680,
+    420
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "e8db4df6-86b5-47bd-ad9d-e80b00657590",
+   "name": "Entrada CLI",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1,
+   "position": [
+    -680,
+    620
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Entrada CLI": {
+   "main": [
+    [
+     {
+      "node": "Fuentes RSS",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ejecutar manual": {
+   "main": [
+    [
+     {
+      "node": "Fuentes RSS",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fuentes RSS": {
+   "main": [
+    [
+     {
+      "node": "Leer RSS",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer RSS": {
+   "main": [
+    [
+     {
+      "node": "Enriquecer con la fuente",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enriquecer con la fuente": {
+   "main": [
+    [
+     {
+      "node": "Tope por corrida",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tope por corrida": {
+   "main": [
+    [
+     {
+      "node": "Limpiar nota",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Limpiar nota": {
+   "main": [
+    [
+     {
+      "node": "Deduplicar por origen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Deduplicar por origen": {
+   "main": [
+    [
+     {
+      "node": "Parafrasear (Zacatecas)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parafrasear (Zacatecas)": {
+   "main": [
+    [
+     {
+      "node": "Reparto a 50 sitios",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Modelo (OmniRoute)": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Parafrasear (Zacatecas)",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Reparto a 50 sitios": {
+   "main": [
+    [
+     {
+      "node": "Publicar en el CMS",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Publicar en el CMS": {
+   "main": [
+    [
+     {
+      "node": "¿Publicó?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Publicó?": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Aviso de fallo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "4 veces al día (8/12/16/20)": {
+   "main": [
+    [
+     {
+      "node": "Fuentes RSS",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": true,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "staticData": null,
+ "pinData": {},
+ "meta": {
+  "red": "zacatecas",
+  "sitios": 50
+ }
+}

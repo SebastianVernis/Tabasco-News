@@ -1,0 +1,79 @@
+/* Arquetipo: Clásico de provincia
+   Filetes, columnas y jerarquía de imprenta. Sin sombras ni radios. */
+
+body{font-family:var(--text);background:var(--bg)}
+.wrap{--gutter:1.4rem}
+.wordmark{text-transform:none}
+.mast{padding-top:1.1rem}
+.mast-centrada{border-bottom:3px double var(--ink)}
+.mast .wordmark{letter-spacing:-.02em}
+.mast-lema{font-family:var(--display);font-style:italic;font-size:.95rem;color:var(--muted)}
+.nav{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:0}
+.nav a{font-family:var(--text);font-size:.72rem;letter-spacing:.12em}
+.nav-barra{background:transparent;--nav-ink:var(--ink)}
+.nav-barra .nav-inner{padding:.45rem 0}
+.nav-barra .nav a:hover{color:var(--accent)}
+.nav-menu .nav-toggle{border-bottom:1px solid var(--line)}
+
+/* portada */
+.hero{margin-bottom:1.8rem}
+.hero h1{font-size:clamp(2rem,4.3vw,3.5rem);line-height:1.02}
+.hero .lead-txt p{font-family:var(--display);font-size:1.05rem;line-height:1.4;color:var(--muted)}
+.hero-overlay .slot-lead{padding:1.6rem}
+.hero-overlay .slot-lead h1{font-size:clamp(1.8rem,3.6vw,3rem)}
+.hero-side{border-left:1px solid var(--line)}
+.hero-3col .hero-col{border-left:1px solid var(--line)}
+
+/* cuerpo a tres columnas con reglas */
+.bs-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2rem;
+  border-top:3px double var(--ink);padding-top:1.4rem}
+.bs-lateral{border-left:1px solid var(--line);padding-left:1.4rem;display:grid;gap:1.8rem;align-content:start}
+.bs-lista{display:grid;gap:.85rem}
+.bs-dos{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.bs-dos>div+div{border-left:1px solid var(--line);padding-left:1.4rem}
+.bs-cita{background:var(--band);padding:1.1rem;border-top:3px solid var(--accent)}
+.bs-cita p{font-family:var(--display);font-size:1.15rem;line-height:1.35;margin:.5rem 0 .6rem}
+.bs-servicio ul{list-style:none;margin:0;padding:0}
+.bs-servicio li{border-bottom:1px dotted var(--line);padding:.45rem 0;font-size:.88rem}
+
+.bloque-head{border-bottom:1px solid var(--ink);align-items:end}
+.bloque-head h2{font-size:1.28rem;font-weight:700;letter-spacing:-.01em;font-family:var(--display)}
+.bloque-head .mas{font-size:.66rem}
+.grid-imagen-arriba{gap:1.4rem}
+.card h3{font-size:1.14rem;line-height:1.16}
+.card p{font-size:.86rem;line-height:1.45;font-family:var(--text)}
+.card-text{border-top:2px solid var(--ink)}
+.card-text h3{font-size:1.24rem}
+.card-index .num{font-family:var(--display);font-size:1.5rem;color:var(--accent)}
+.card-index h3{font-size:1.12rem}
+.kicker{font-size:.62rem;letter-spacing:.16em}
+.bloque-opinion{background:var(--bg);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:1.6rem 0}
+.bloque-opinion .bloque-head{border-bottom:1px solid var(--line)}
+.card-quote{border-top:1px solid var(--ink)}
+.card-quote blockquote{font-size:1.3rem;line-height:1.28}
+.rank li::before{font-size:1rem}
+.boletin{background:var(--band);border-top:3px double var(--ink)}
+.pie{border-top:3px double var(--ink)}
+
+/* artículo: lectura de periódico */
+.art-shell{max-width:780px}
+.art-head h1{font-family:var(--display);line-height:1.02;letter-spacing:-.015em}
+.art-deck{font-family:var(--display);font-size:1.18rem}
+.art-body{font-family:var(--display);font-size:1.09rem;line-height:1.68;text-align:justify;hyphens:auto}
+.art-body p{margin-bottom:0;text-indent:1.4em}
+.art-body p:first-of-type{text-indent:0}
+.art-body p:first-of-type::first-letter{font-size:3.8rem;padding-right:.1em}
+.art-meta{border-top:3px double var(--ink);border-bottom:1px solid var(--line);padding:.6rem 0}
+.grid-relacionadas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+
+@media (max-width:1080px){
+  .bs-cuerpo{grid-template-columns:1fr}
+  .bs-lateral{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1.2rem;grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .bs-dos{grid-template-columns:1fr}
+  .bs-dos>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1rem}
+  .bs-lateral{grid-template-columns:1fr}
+  .art-body{text-align:left}
+  .grid-relacionadas{grid-template-columns:1fr}
+}

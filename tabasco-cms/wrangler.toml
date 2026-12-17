@@ -1,0 +1,41 @@
+name = "tabasco-cms"
+main = "src/index.js"
+compatibility_date = "2023-12-01"
+workers_dev = true
+account_id = "7e26281270533a33f4fff0161b867859"
+
+[vars]
+ENVIRONMENT = "production"
+HUB_API_URL = "https://tabasco-cms.tabascomx.workers.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "news_db_tabasco"
+database_id = "b7fd7953-4619-465a-add5-63a30a07fa01"
+
+[[kv_namespaces]]
+binding = "ARTICLES_KV"
+id = "d9481e6e8be849ec9581500cc1c80d1f"
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "tabasco-news-uploads"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[observability]
+enabled = false
+
+[observability.logs]
+enabled = true
+persist = true
+invocation_logs = true
+
+[ai]
+binding = "AI"
+migrations_dir = "./migrations"
+
+[triggers]
+crons = ["*/30 * * * *"]

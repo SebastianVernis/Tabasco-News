@@ -1,0 +1,209 @@
+/* Arquetipo: Unidad de investigación
+   Interior monocromo: el color queda en la cabecera del sitio. Filetes de un
+   píxel, números en caja, placas documentales en gris y fichas de datos. */
+
+:root{
+  --radius:0px;
+  --head-case:uppercase;
+  --head-track:.09em;
+  --head-rule:1px;
+}
+body{background:var(--bg)}
+
+/* dentro de la portada manda el blanco y negro; el acento del sitio sólo
+   sobrevive en cabecera, navegación y pie */
+main{--accent:var(--ink);--band:var(--surface)}
+main img{filter:grayscale(1) contrast(1.06)}
+
+/* ---------------------------------------------------------- cintillo */
+main .ticker{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+  margin-bottom:.9rem;padding:0}
+main .ticker-label{background:transparent;color:var(--ink);font-weight:800;font-size:.62rem;
+  letter-spacing:.2em;padding:.4rem .9rem .4rem 0;border-right:1px solid var(--line)}
+main .ticker-track{padding-left:.9rem}
+main .ticker-items{font-size:.76rem;letter-spacing:.01em;animation-duration:64s}
+main .ticker-items a{color:var(--muted)}
+
+.inv-cintillo{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:baseline;
+  border-bottom:1px solid var(--ink);padding-bottom:.5rem;margin-bottom:1.5rem;
+  font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.inv-cintillo-marca{color:var(--ink);font-weight:700}
+.inv-cintillo span:last-child{margin-left:auto}
+
+/* ---------------------------------------------------------- apertura */
+.hero{padding-bottom:1.5rem;border-bottom:1px solid var(--ink);margin-bottom:1.6rem}
+.hero h1{font-family:var(--display);font-size:clamp(1.85rem,3.8vw,3.15rem);line-height:1.04;
+  letter-spacing:-.022em;max-width:26ch}
+.hero .lead-txt{gap:.7rem}
+.hero .lead-txt p{font-size:.97rem;line-height:1.62;color:var(--muted);max-width:56ch}
+.hero .byline{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.hero .kicker{color:var(--ink);font-size:.6rem;letter-spacing:.22em;font-weight:700;
+  border-bottom:1px solid var(--ink);padding-bottom:.22rem;width:max-content}
+.hero-revista .hero-img{border:1px solid var(--line);background:var(--surface);padding:.45rem}
+.hero-revista .hero-img .ph{aspect-ratio:4/5}
+.hero-revista .credit{position:static;display:block;margin-top:.45rem;color:var(--muted);
+  font-size:.58rem;letter-spacing:.18em;text-align:right}
+.hero-revista .hero-more{font-size:.66rem;letter-spacing:.18em;border-bottom:1px solid var(--ink);
+  padding-bottom:.2rem;width:max-content}
+.hero-overlay .slot-lead{border:1px solid var(--line);padding:.7rem}
+.hero-overlay .slot-lead:not(:has(img)){border-top:2px solid var(--ink)}
+.hero-overlay .slot-lead .kicker{background:#fff;color:var(--ink);border:0;letter-spacing:.18em}
+.hero-side,.hero-3col .hero-col{border-left:1px solid var(--line)}
+.side-head{font-size:.6rem;letter-spacing:.2em;color:var(--ink);font-weight:700;
+  border-bottom:1px solid var(--ink);padding-bottom:.4rem}
+.hero-numeros .hero-head{border-bottom:2px solid var(--ink);padding-bottom:.55rem}
+.hero-numeros .hero-head .kicker{color:var(--muted)}
+.hero-numeros h2{font-size:clamp(1.15rem,1.8vw,1.45rem);letter-spacing:.06em;text-transform:uppercase;
+  font-family:var(--text);font-weight:700}
+.hero-numeros [data-slot="numeros"]{display:grid;grid-template-columns:1fr 1fr;gap:0 2.2rem;margin-top:.4rem}
+.hero-numeros .card-index{padding:.75rem 0;border-bottom:1px solid var(--line)}
+
+/* ---------------------------------------------------------- retícula */
+.inv-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:2.2rem;
+  border-top:3px double var(--ink);padding-top:1.5rem}
+.inv-lado{border-left:1px solid var(--line);padding-left:1.4rem;display:grid;gap:1.9rem;align-content:start}
+.inv-doble{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem}
+.inv-doble-b{border-left:1px solid var(--line);padding-left:1.6rem}
+
+.bloque-head{border-bottom:1px solid var(--ink);align-items:baseline;padding-bottom:.42rem}
+.bloque-head h2{font-family:var(--text);font-weight:700;font-size:.78rem;letter-spacing:.18em;
+  text-transform:uppercase;line-height:1.2}
+.bloque-head .mas,.bloque-head .firma{font-size:.6rem;letter-spacing:.16em}
+
+/* índice de expedientes */
+.inv-entrada{font-size:.85rem;line-height:1.6;color:var(--muted);max-width:62ch;margin:.75rem 0 .2rem}
+.inv-indice{display:grid;grid-template-columns:1fr 1fr;column-gap:2.2rem;border-top:1px solid var(--line);margin-top:.6rem}
+.inv-indice .card-index{grid-template-columns:2.2rem minmax(0,1fr);gap:.8rem;align-items:start;
+  padding:.85rem 0;border-bottom:1px solid var(--line)}
+.inv-indice .card-index .num{display:grid;place-items:center;width:1.95rem;height:1.95rem;
+  border:1px solid var(--ink);font-family:var(--text);font-weight:700;font-size:.64rem;
+  letter-spacing:.06em;line-height:1;font-variant-numeric:tabular-nums}
+.inv-indice .card-index h3{font-family:var(--display);font-size:1.06rem;line-height:1.18;letter-spacing:-.01em}
+/* en un índice no hay entradilla: el sumario se lee como tabla de contenidos */
+.inv-indice .card-index p{display:none}
+.inv-indice .card-index .meta{font-family:var(--text);font-size:.58rem;letter-spacing:.14em;
+  text-transform:uppercase;margin-top:.22rem;color:var(--muted)}
+
+/* placas */
+.inv-placas{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;counter-reset:placa;margin-top:.2rem}
+.inv-placas .card{position:relative;padding-top:1.55rem}
+.inv-placas .card::before{counter-increment:placa;content:"Placa " counter(placa,decimal-leading-zero);
+  position:absolute;top:0;left:0;right:0;border-top:1px solid var(--ink);padding-top:.28rem;
+  font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.inv-placas .card .ph{border:1px solid var(--line);margin-bottom:.55rem;background:var(--surface)}
+/* la placa sólo existe si hay documento gráfico; sin foto manda el texto */
+.inv-placas .card .ph:not(:has(img)),.hero .ph:not(:has(img)),
+.inv-serie .ph:not(:has(img)),.grid-relacionadas .ph:not(:has(img)){display:none}
+.inv-placas .card h3{font-size:1.02rem;line-height:1.2}
+.inv-placas .card p{font-size:.83rem;line-height:1.5;margin-top:.3rem}
+
+/* documentos */
+.inv-documentos{display:grid;margin-top:.1rem}
+.inv-documentos .card-brief{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.inv-documentos .card-brief h3{font-size:.94rem;line-height:1.24}
+.inv-documentos .card-brief .kicker{font-size:.56rem;letter-spacing:.16em;color:var(--muted)}
+.inv-documentos .card-brief .meta{font-size:.64rem;letter-spacing:.08em}
+
+/* ficha de datos */
+.inv-ficha{margin-top:1.2rem;border-top:2px solid var(--ink);padding-top:.55rem}
+.inv-ficha-head .kicker{font-size:.58rem;letter-spacing:.2em;color:var(--muted)}
+.inv-ficha table{width:100%;border-collapse:collapse;margin-top:.45rem;
+  font-variant-numeric:tabular-nums}
+.inv-ficha th{text-align:left;vertical-align:top;width:45%;font-family:var(--text);
+  font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  padding:.34rem .5rem .34rem 0;border-bottom:1px solid var(--line)}
+.inv-ficha td{font-size:.8rem;padding:.34rem 0;border-bottom:1px solid var(--line);line-height:1.35}
+
+/* serie */
+.inv-serie{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.6rem;
+  counter-reset:entrega;margin-top:.3rem}
+.inv-serie .card-text{border-top:1px solid var(--line);padding-top:1.5rem;position:relative}
+.inv-serie .card-text::before{counter-increment:entrega;content:"Entrega " counter(entrega,decimal-leading-zero);
+  position:absolute;top:.3rem;left:0;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted)}
+.inv-serie .card-text h3{font-family:var(--display);font-size:1.1rem;line-height:1.2;margin:.3rem 0 .35rem}
+.inv-serie .card-text p{font-size:.85rem;line-height:1.55}
+.inv-serie .card-text .meta{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* lateral */
+.mas-leido .bloque-head{border-bottom:1px solid var(--ink)}
+.rank li{grid-template-columns:1.7rem minmax(0,1fr);padding:.5rem 0}
+.rank li::before{display:grid;place-items:center;width:1.4rem;height:1.4rem;border:1px solid var(--line);
+  font-family:var(--text);font-weight:700;font-size:.62rem;line-height:1}
+.rank a{font-size:.86rem;line-height:1.32}
+.inv-metodo{border:1px solid var(--line);border-top:2px solid var(--ink);padding:1rem;background:var(--surface)}
+.inv-metodo .kicker{font-size:.58rem;letter-spacing:.2em;color:var(--ink)}
+.inv-metodo p{font-size:.82rem;line-height:1.6;color:var(--muted);margin-top:.55rem}
+.inv-metodo .meta{font-size:.68rem;margin-top:.7rem;padding-top:.55rem;border-top:1px solid var(--line)}
+.inv-metodo .meta a{border-bottom:1px solid var(--ink);color:var(--ink)}
+.inv-servicio ul{list-style:none;margin:0;padding:0}
+.inv-servicio li{border-bottom:1px dotted var(--line);padding:.42rem 0;font-size:.82rem}
+
+/* opinión y boletín */
+.bloque-opinion{background:transparent;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:1.5rem 0;margin-top:.4rem}
+.bloque-opinion .bloque-head{border-bottom:1px solid var(--line)}
+.grid-opinion{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.7rem}
+.card-quote{border-top:1px solid var(--ink);padding-top:.75rem}
+.card-quote blockquote{font-family:var(--display);font-style:italic;font-size:1.14rem;line-height:1.34}
+.card-quote .autor{font-size:.6rem;letter-spacing:.16em}
+.boletin{border:1px solid var(--ink);border-top:3px solid var(--ink);background:transparent;
+  padding:1.7rem 1.4rem;margin-bottom:2rem}
+.boletin h2{font-family:var(--display);font-size:clamp(1.15rem,2vw,1.55rem);letter-spacing:-.01em;text-transform:none}
+.boletin p{font-size:.85rem}
+.boletin-form input{border:1px solid var(--ink);background:var(--surface);border-radius:0}
+
+/* artículo: lectura de expediente */
+.art-shell{max-width:740px}
+.art-kicker{background:transparent;color:var(--ink);border:1px solid var(--ink);
+  font-size:.58rem;letter-spacing:.2em;padding:.3rem .6rem}
+.art-head h1{font-size:clamp(1.75rem,3.6vw,2.9rem);letter-spacing:-.02em;line-height:1.06}
+.art-deck{font-family:var(--display);font-size:1.12rem;line-height:1.5;color:var(--muted);max-width:58ch}
+.art-meta{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:.6rem 0;
+  font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.art-fig .ph{border:1px solid var(--line)}
+.art-fig figcaption{font-size:.66rem;letter-spacing:.08em;color:var(--muted)}
+.art-body{font-size:1.02rem;line-height:1.76;max-width:64ch}
+.art-body p{margin-bottom:1.05rem}
+.art-body p:first-of-type::first-letter{font-size:3.2rem;line-height:.82;color:var(--ink)}
+.art-body h2{font-family:var(--text);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;
+  margin:2rem 0 .6rem;padding-bottom:.4rem;border-bottom:1px solid var(--ink)}
+.art-body h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
+.art-body blockquote{border-left:2px solid var(--ink);font-size:1.16rem;padding:.6rem 0 .6rem 1.1rem}
+.art-body a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.art-share a{border:1px solid var(--line);font-size:.64rem;letter-spacing:.14em}
+.art-relacionadas h2{font-family:var(--text);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:.45rem}
+.grid-relacionadas{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.4rem}
+.art-estado{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:3rem 0}
+
+/* sección */
+.sec-cab{border-bottom:2px solid var(--ink);padding-bottom:.9rem}
+.sec-cab h1{font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:-.02em}
+.sec-cab p{font-size:.88rem}
+
+@media (max-width:1080px){
+  .inv-cuerpo{grid-template-columns:1fr;gap:1.6rem}
+  .inv-lado{border-left:0;padding-left:0;border-top:1px solid var(--ink);padding-top:1.3rem;
+    grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.4rem}
+  .inv-doble{grid-template-columns:1fr;gap:1.5rem}
+  .inv-doble-b{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1.2rem}
+  .hero-revista .hero-img .ph{aspect-ratio:16/10}
+}
+@media (max-width:720px){
+  .inv-cintillo{font-size:.58rem;gap:.6rem}
+  .inv-cintillo span:last-child{margin-left:0;width:100%}
+  .hero-numeros [data-slot="numeros"]{grid-template-columns:1fr}
+  .inv-lado{grid-template-columns:1fr}
+  .inv-placas{grid-template-columns:1fr;gap:1.2rem}
+  .inv-serie{grid-template-columns:1fr;gap:1.3rem}
+  .inv-indice{grid-template-columns:1fr}
+  .inv-indice .card-index{grid-template-columns:2.4rem minmax(0,1fr);gap:.8rem}
+  .inv-indice .card-index .num{width:2.1rem;height:2.1rem;font-size:.66rem}
+  .inv-indice .card-index h3{font-size:1.12rem}
+  .hero h1{font-size:clamp(1.7rem,7vw,2.4rem)}
+  .boletin{padding:1.2rem}
+  .boletin-form input,.boletin-form button{border-radius:0}
+  .grid-relacionadas,.grid-opinion{grid-template-columns:1fr}
+  main .ticker-items{animation-duration:44s}
+}

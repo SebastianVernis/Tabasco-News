@@ -1,0 +1,23 @@
+name = "tenosiquealdia"
+main = "_worker.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = true
+preview_urls = false
+account_id = "7e26281270533a33f4fff0161b867859"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "auto-trailing-slash"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "news_db_tabasco"
+database_id = "b7fd7953-4619-465a-add5-63a30a07fa01"
+
+[vars]
+SITE_SLUG = "tenosiquealdia"
+SITE_DOMAIN = "tenosiquealdia.tabascomx.workers.dev"
+CMS_API = "https://tabasco-cms.tabascomx.workers.dev"

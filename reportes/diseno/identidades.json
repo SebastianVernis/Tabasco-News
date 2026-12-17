@@ -1,0 +1,858 @@
+[
+  {
+    "slug": "noticiestabasco",
+    "nombre": "Noticias Tabasco",
+    "region": "Tabasco",
+    "zona": "Tabasco",
+    "ciudad": "Villahermosa",
+    "cms": "tabasco",
+    "arquetipo": "broadsheet",
+    "paleta": {
+      "bg": "#f7f3ea",
+      "surface": "#fffdf7",
+      "ink": "#14110e",
+      "muted": "#6b6257",
+      "line": "#ded4c0",
+      "accent": "#8c1d1d",
+      "accent_ink": "#fff8ee",
+      "band": "#e9dfcb"
+    },
+    "fuentes": {
+      "display": "Fraunces",
+      "texto": "Source Serif 4"
+    },
+    "variantes": {
+      "cabecera": "izquierda-lema",
+      "navegacion": "riel-izquierdo",
+      "portada": "tres-columnas",
+      "tarjetas": "fila-horizontal"
+    },
+    "articulo": "revista",
+    "estructura": "portada-clasica",
+    "ticker": "mercados",
+    "lema": "El estado entero, cada hora",
+    "firma": "Redacción Tabasco",
+    "secciones": [
+      "Portada",
+      "Tabasco",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@noticiestabasco.tabascomx.workers.dev",
+    "dominio": "noticiestabasco.tabascomx.workers.dev"
+  },
+  {
+    "slug": "villahermosahoy",
+    "nombre": "Villahermosa Hoy",
+    "region": "Centro",
+    "zona": "Centro",
+    "ciudad": "Villahermosa",
+    "cms": "tabasco",
+    "arquetipo": "portal",
+    "paleta": {
+      "bg": "#f2f4f7",
+      "surface": "#ffffff",
+      "ink": "#151a21",
+      "muted": "#626b77",
+      "line": "#dde2e9",
+      "accent": "#e04e2a",
+      "accent_ink": "#fff6f2",
+      "band": "#e9e3dd"
+    },
+    "fuentes": {
+      "display": "Instrument Serif",
+      "texto": "Manrope"
+    },
+    "variantes": {
+      "cabecera": "caja-edicion",
+      "navegacion": "barra-completa",
+      "portada": "apertura-overlay",
+      "tarjetas": "imagen-arriba"
+    },
+    "articulo": "clasico",
+    "estructura": "mosaico",
+    "ticker": "breaking",
+    "lema": "El corazón de Villahermosa",
+    "firma": "Redacción Centro",
+    "secciones": [
+      "Portada",
+      "Centro",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Turismo",
+      "Cultura"
+    ],
+    "contacto": "contacto@villahermosahoy.tabascomx.workers.dev",
+    "dominio": "villahermosahoy.tabascomx.workers.dev"
+  },
+  {
+    "slug": "cunduacanhoy",
+    "nombre": "Cunduacán Hoy",
+    "region": "Cunduacán",
+    "zona": "Cunduacán",
+    "ciudad": "Cunduacán",
+    "cms": "tabasco",
+    "arquetipo": "tabloide",
+    "paleta": {
+      "bg": "#f7f2f4",
+      "surface": "#ffffff",
+      "ink": "#1f1620",
+      "muted": "#6f646e",
+      "line": "#e8dde4",
+      "accent": "#9d174d",
+      "accent_ink": "#fff6fa",
+      "band": "#f2e2e9"
+    },
+    "fuentes": {
+      "display": "Anton",
+      "texto": "Barlow"
+    },
+    "variantes": {
+      "cabecera": "apilada-condensada",
+      "navegacion": "menu-desplegable",
+      "portada": "revista-partida",
+      "tarjetas": "indice-numerado"
+    },
+    "articulo": "ancho",
+    "estructura": "mosaico",
+    "ticker": "breaking",
+    "lema": "La tierra del cacao, sin filtros",
+    "firma": "Redacción Cunduacán",
+    "secciones": [
+      "Portada",
+      "Cunduacán",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Turismo"
+    ],
+    "contacto": "contacto@cunduacanhoy.tabascomx.workers.dev",
+    "dominio": "cunduacanhoy.tabascomx.workers.dev"
+  },
+  {
+    "slug": "comalcalcoinforma",
+    "nombre": "Comalcalco Informa",
+    "region": "Comalcalco",
+    "zona": "Comalcalco",
+    "ciudad": "Comalcalco",
+    "cms": "tabasco",
+    "arquetipo": "revista",
+    "paleta": {
+      "bg": "#fef9ef",
+      "surface": "#ffffff",
+      "ink": "#221c10",
+      "muted": "#776c55",
+      "line": "#ece0c8",
+      "accent": "#b7791f",
+      "accent_ink": "#fffdf5",
+      "band": "#f4e8cf"
+    },
+    "fuentes": {
+      "display": "Literata",
+      "texto": "Be Vietnam Pro"
+    },
+    "variantes": {
+      "cabecera": "serif-cursiva",
+      "navegacion": "doble-fila",
+      "portada": "lead-mas-dos",
+      "tarjetas": "solo-texto"
+    },
+    "articulo": "ancho",
+    "estructura": "revista-sangre",
+    "ticker": "breaking",
+    "lema": "El cacao y la costa, al día",
+    "firma": "Redacción Comalcalco",
+    "secciones": [
+      "Portada",
+      "Comalcalco",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Turismo"
+    ],
+    "contacto": "contacto@comalcalcoinforma.tabascomx.workers.dev",
+    "dominio": "comalcalcoinforma.tabascomx.workers.dev"
+  },
+  {
+    "slug": "cardenashoy",
+    "nombre": "Cárdenas Hoy",
+    "region": "Cárdenas",
+    "zona": "Cárdenas",
+    "ciudad": "Cárdenas",
+    "cms": "tabasco",
+    "arquetipo": "agencia",
+    "paleta": {
+      "bg": "#fbfaf7",
+      "surface": "#ffffff",
+      "ink": "#101418",
+      "muted": "#666d75",
+      "line": "#e3e2dd",
+      "accent": "#0f5c4d",
+      "accent_ink": "#f2fff9",
+      "band": "#dfeae4"
+    },
+    "fuentes": {
+      "display": "Merriweather",
+      "texto": "Source Sans 3"
+    },
+    "variantes": {
+      "cabecera": "partida-ciudad",
+      "navegacion": "linea-separadores",
+      "portada": "titulares-numerados",
+      "tarjetas": "fila-horizontal"
+    },
+    "articulo": "revista",
+    "estructura": "indice",
+    "ticker": "breaking",
+    "lema": "La ciudad petrolera, de frente",
+    "firma": "Redacción Cárdenas",
+    "secciones": [
+      "Portada",
+      "Cárdenas",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@cardenashoy.tabascomx.workers.dev",
+    "dominio": "cardenashoy.tabascomx.workers.dev"
+  },
+  {
+    "slug": "paraisosur",
+    "nombre": "Paraíso Sur",
+    "region": "Paraíso",
+    "zona": "Paraíso",
+    "ciudad": "Paraíso",
+    "cms": "tabasco",
+    "arquetipo": "hiperlocal",
+    "paleta": {
+      "bg": "#fffdf8",
+      "surface": "#ffffff",
+      "ink": "#191512",
+      "muted": "#6f6862",
+      "line": "#e8e0d6",
+      "accent": "#3b5bdb",
+      "accent_ink": "#f5f7ff",
+      "band": "#e6e9f8"
+    },
+    "fuentes": {
+      "display": "Tenor Sans",
+      "texto": "Rubik"
+    },
+    "variantes": {
+      "cabecera": "centrada-filetes",
+      "navegacion": "pestanas-bloque",
+      "portada": "tres-columnas",
+      "tarjetas": "imagen-arriba"
+    },
+    "articulo": "revista",
+    "estructura": "mosaico",
+    "ticker": "breaking",
+    "lema": "El mar y el puerto, siempre a tiempo",
+    "firma": "Redacción Paraíso",
+    "secciones": [
+      "Portada",
+      "Paraíso",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@paraisosur.tabascomx.workers.dev",
+    "dominio": "paraisosur.tabascomx.workers.dev"
+  },
+  {
+    "slug": "nacajucadigital",
+    "nombre": "Nacajuca Digital",
+    "region": "Nacajuca",
+    "zona": "Nacajuca",
+    "ciudad": "Nacajuca",
+    "cms": "tabasco",
+    "arquetipo": "comunitario",
+    "paleta": {
+      "bg": "#eef1f6",
+      "surface": "#ffffff",
+      "ink": "#101828",
+      "muted": "#5f6b7d",
+      "line": "#dbe1ea",
+      "accent": "#0b3d91",
+      "accent_ink": "#f4f8ff",
+      "band": "#e0e6f2"
+    },
+    "fuentes": {
+      "display": "DM Serif Display",
+      "texto": "Karla"
+    },
+    "variantes": {
+      "cabecera": "izquierda-lema",
+      "navegacion": "riel-izquierdo",
+      "portada": "apertura-overlay",
+      "tarjetas": "indice-numerado"
+    },
+    "articulo": "revista",
+    "estructura": "barrio",
+    "ticker": "breaking",
+    "lema": "La voz de la Chontalpa profunda",
+    "firma": "Redacción Nacajuca",
+    "secciones": [
+      "Portada",
+      "Nacajuca",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@nacajucadigital.tabascomx.workers.dev",
+    "dominio": "nacajucadigital.tabascomx.workers.dev"
+  },
+  {
+    "slug": "jalpamendezhoy",
+    "nombre": "Jalpa Méndez Hoy",
+    "region": "Jalpa de Méndez",
+    "zona": "Jalpa de Méndez",
+    "ciudad": "Jalpa de Méndez",
+    "cms": "tabasco",
+    "arquetipo": "magazin",
+    "paleta": {
+      "bg": "#f4f1f4",
+      "surface": "#ffffff",
+      "ink": "#1b141b",
+      "muted": "#6e626e",
+      "line": "#e5dde5",
+      "accent": "#86198f",
+      "accent_ink": "#fff6ff",
+      "band": "#f0e4f0"
+    },
+    "fuentes": {
+      "display": "Archivo Black",
+      "texto": "Roboto Condensed"
+    },
+    "variantes": {
+      "cabecera": "caja-edicion",
+      "navegacion": "barra-completa",
+      "portada": "revista-partida",
+      "tarjetas": "solo-texto"
+    },
+    "articulo": "revista",
+    "estructura": "revista-sangre",
+    "ticker": "breaking",
+    "lema": "El municipio que también informa",
+    "firma": "Redacción Jalpa de Méndez",
+    "secciones": [
+      "Portada",
+      "Jalpa de Méndez",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@jalpamendezhoy.tabascomx.workers.dev",
+    "dominio": "jalpamendezhoy.tabascomx.workers.dev"
+  },
+  {
+    "slug": "teapainforma",
+    "nombre": "Teapa Informa",
+    "region": "Teapa",
+    "zona": "Teapa",
+    "ciudad": "Teapa",
+    "cms": "tabasco",
+    "arquetipo": "investigacion",
+    "paleta": {
+      "bg": "#f4f1ec",
+      "surface": "#fffefb",
+      "ink": "#1b1b1b",
+      "muted": "#6f6a63",
+      "line": "#e2ddd4",
+      "accent": "#b4530a",
+      "accent_ink": "#fff8f0",
+      "band": "#efe5d7"
+    },
+    "fuentes": {
+      "display": "Sora",
+      "texto": "IBM Plex Sans"
+    },
+    "variantes": {
+      "cabecera": "apilada-condensada",
+      "navegacion": "menu-desplegable",
+      "portada": "lead-mas-dos",
+      "tarjetas": "fila-horizontal"
+    },
+    "articulo": "revista",
+    "estructura": "cable",
+    "ticker": "breaking",
+    "lema": "La sierra tabasqueña, municipio a municipio",
+    "firma": "Redacción Teapa",
+    "secciones": [
+      "Portada",
+      "Teapa",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@teapainforma.tabascomx.workers.dev",
+    "dominio": "teapainforma.tabascomx.workers.dev"
+  },
+  {
+    "slug": "tacotalpaviva",
+    "nombre": "Tacotalpa Viva",
+    "region": "Tacotalpa",
+    "zona": "Tacotalpa",
+    "ciudad": "Tacotalpa",
+    "cms": "tabasco",
+    "arquetipo": "opinion",
+    "paleta": {
+      "bg": "#f6f2ec",
+      "surface": "#ffffff",
+      "ink": "#1a1a1a",
+      "muted": "#6d675f",
+      "line": "#e3dbd0",
+      "accent": "#2f6f4f",
+      "accent_ink": "#f4fff9",
+      "band": "#e4ece5"
+    },
+    "fuentes": {
+      "display": "PT Serif",
+      "texto": "PT Sans"
+    },
+    "variantes": {
+      "cabecera": "serif-cursiva",
+      "navegacion": "doble-fila",
+      "portada": "titulares-numerados",
+      "tarjetas": "imagen-arriba"
+    },
+    "articulo": "revista",
+    "estructura": "dos-columnas",
+    "ticker": "breaking",
+    "lema": "La sierra viva, entre ríos",
+    "firma": "Redacción Tacotalpa",
+    "secciones": [
+      "Portada",
+      "Tacotalpa",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@tacotalpaviva.tabascomx.workers.dev",
+    "dominio": "tacotalpaviva.tabascomx.workers.dev"
+  },
+  {
+    "slug": "balancanhoy",
+    "nombre": "Balancán Hoy",
+    "region": "Balancán",
+    "zona": "Balancán",
+    "ciudad": "Balancán",
+    "cms": "tabasco",
+    "arquetipo": "deportivo",
+    "paleta": {
+      "bg": "#fbf8f1",
+      "surface": "#ffffff",
+      "ink": "#1d1a15",
+      "muted": "#726a5c",
+      "line": "#e7dfcf",
+      "accent": "#a63d17",
+      "accent_ink": "#fff6ef",
+      "band": "#f0e5d2"
+    },
+    "fuentes": {
+      "display": "Bodoni Moda",
+      "texto": "Jost"
+    },
+    "variantes": {
+      "cabecera": "partida-ciudad",
+      "navegacion": "linea-separadores",
+      "portada": "tres-columnas",
+      "tarjetas": "indice-numerado"
+    },
+    "articulo": "clasico",
+    "estructura": "mosaico",
+    "ticker": "breaking",
+    "lema": "La puerta del oriente tabasqueño",
+    "firma": "Redacción Balancán",
+    "secciones": [
+      "Portada",
+      "Balancán",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Turismo",
+      "Cultura"
+    ],
+    "contacto": "contacto@balancanhoy.tabascomx.workers.dev",
+    "dominio": "balancanhoy.tabascomx.workers.dev"
+  },
+  {
+    "slug": "emilzaphoy",
+    "nombre": "Emiliano Zapata",
+    "region": "Emiliano Zapata",
+    "zona": "Emiliano Zapata",
+    "ciudad": "Emiliano Zapata",
+    "cms": "tabasco",
+    "arquetipo": "oscuro",
+    "paleta": {
+      "bg": "#0e0f11",
+      "surface": "#16181c",
+      "ink": "#f5f5f5",
+      "muted": "#9aa0a6",
+      "line": "#2a2d33",
+      "accent": "#c6ff3d",
+      "accent_ink": "#0e0f11",
+      "band": "#1b1e23"
+    },
+    "fuentes": {
+      "display": "Newsreader",
+      "texto": "Work Sans"
+    },
+    "variantes": {
+      "cabecera": "centrada-filetes",
+      "navegacion": "pestanas-bloque",
+      "portada": "apertura-overlay",
+      "tarjetas": "solo-texto"
+    },
+    "articulo": "ancho",
+    "estructura": "portada-clasica",
+    "ticker": "breaking",
+    "lema": "El llano y el río, sin adornos",
+    "firma": "Redacción Emiliano Zapata",
+    "secciones": [
+      "Portada",
+      "Emiliano Zapata",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Turismo"
+    ],
+    "contacto": "contacto@emilzaphoy.tabascomx.workers.dev",
+    "dominio": "emilzaphoy.tabascomx.workers.dev"
+  },
+  {
+    "slug": "huimanguillonoticias",
+    "nombre": "Huimanguillo Noticias",
+    "region": "Huimanguillo",
+    "zona": "Huimanguillo",
+    "ciudad": "Huimanguillo",
+    "cms": "tabasco",
+    "arquetipo": "broadsheet",
+    "paleta": {
+      "bg": "#ffffff",
+      "surface": "#f7f8fb",
+      "ink": "#0b1220",
+      "muted": "#5c667a",
+      "line": "#e2e6ee",
+      "accent": "#1d4ed8",
+      "accent_ink": "#ffffff",
+      "band": "#e8edfb"
+    },
+    "fuentes": {
+      "display": "Space Grotesk",
+      "texto": "Inter"
+    },
+    "variantes": {
+      "cabecera": "izquierda-lema",
+      "navegacion": "riel-izquierdo",
+      "portada": "revista-partida",
+      "tarjetas": "fila-horizontal"
+    },
+    "articulo": "ancho",
+    "estructura": "dos-columnas",
+    "ticker": "breaking",
+    "lema": "La tierra grande, informada",
+    "firma": "Redacción Huimanguillo",
+    "secciones": [
+      "Portada",
+      "Huimanguillo",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Turismo"
+    ],
+    "contacto": "contacto@huimanguillonoticias.tabascomx.workers.dev",
+    "dominio": "huimanguillonoticias.tabascomx.workers.dev"
+  },
+  {
+    "slug": "jonutavoz",
+    "nombre": "Jonuta Voz",
+    "region": "Jonuta",
+    "zona": "Jonuta",
+    "ciudad": "Jonuta",
+    "cms": "tabasco",
+    "arquetipo": "tabloide",
+    "paleta": {
+      "bg": "#fbf7f0",
+      "surface": "#ffffff",
+      "ink": "#141a1f",
+      "muted": "#6a6f75",
+      "line": "#e6ddd1",
+      "accent": "#6b4ee6",
+      "accent_ink": "#f7f4ff",
+      "band": "#e9e2f8"
+    },
+    "fuentes": {
+      "display": "Bricolage Grotesque",
+      "texto": "DM Sans"
+    },
+    "variantes": {
+      "cabecera": "caja-edicion",
+      "navegacion": "barra-completa",
+      "portada": "lead-mas-dos",
+      "tarjetas": "imagen-arriba"
+    },
+    "articulo": "clasico",
+    "estructura": "mosaico",
+    "ticker": "breaking",
+    "lema": "El río cuenta su historia",
+    "firma": "Redacción Jonuta",
+    "secciones": [
+      "Portada",
+      "Jonuta",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Turismo",
+      "Cultura"
+    ],
+    "contacto": "contacto@jonutavoz.tabascomx.workers.dev",
+    "dominio": "jonutavoz.tabascomx.workers.dev"
+  },
+  {
+    "slug": "centlainforma",
+    "nombre": "Centla Informa",
+    "region": "Centla",
+    "zona": "Centla",
+    "ciudad": "Frontera",
+    "cms": "tabasco",
+    "arquetipo": "portal",
+    "paleta": {
+      "bg": "#f4f6f2",
+      "surface": "#ffffff",
+      "ink": "#14201a",
+      "muted": "#5d6b62",
+      "line": "#dde4dc",
+      "accent": "#4d7c0f",
+      "accent_ink": "#f8fff0",
+      "band": "#e4ede0"
+    },
+    "fuentes": {
+      "display": "Zilla Slab",
+      "texto": "Nunito Sans"
+    },
+    "variantes": {
+      "cabecera": "apilada-condensada",
+      "navegacion": "menu-desplegable",
+      "portada": "titulares-numerados",
+      "tarjetas": "indice-numerado"
+    },
+    "articulo": "revista",
+    "estructura": "mosaico",
+    "ticker": "breaking",
+    "lema": "Donde nace el Tabasco",
+    "firma": "Redacción Centla",
+    "secciones": [
+      "Portada",
+      "Centla",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@centlainforma.tabascomx.workers.dev",
+    "dominio": "centlainforma.tabascomx.workers.dev"
+  },
+  {
+    "slug": "jalapahoy",
+    "nombre": "Jalapa Hoy",
+    "region": "Jalapa",
+    "zona": "Jalapa",
+    "ciudad": "Jalapa",
+    "cms": "tabasco",
+    "arquetipo": "revista",
+    "paleta": {
+      "bg": "#fff8f6",
+      "surface": "#ffffff",
+      "ink": "#201512",
+      "muted": "#73625c",
+      "line": "#eddbd5",
+      "accent": "#9a3412",
+      "accent_ink": "#fff8f6",
+      "band": "#f6e4de"
+    },
+    "fuentes": {
+      "display": "Gloock",
+      "texto": "Outfit"
+    },
+    "variantes": {
+      "cabecera": "serif-cursiva",
+      "navegacion": "doble-fila",
+      "portada": "tres-columnas",
+      "tarjetas": "solo-texto"
+    },
+    "articulo": "revista",
+    "estructura": "indice",
+    "ticker": "breaking",
+    "lema": "La sierra del cacao, al día",
+    "firma": "Redacción Jalapa",
+    "secciones": [
+      "Portada",
+      "Jalapa",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@jalapahoy.tabascomx.workers.dev",
+    "dominio": "jalapahoy.tabascomx.workers.dev"
+  },
+  {
+    "slug": "tenosiquealdia",
+    "nombre": "Tenosique al Día",
+    "region": "Tenosique",
+    "zona": "Tenosique",
+    "ciudad": "Tenosique",
+    "cms": "tabasco",
+    "arquetipo": "agencia",
+    "paleta": {
+      "bg": "#f9f6f0",
+      "surface": "#ffffff",
+      "ink": "#23201c",
+      "muted": "#776f64",
+      "line": "#e6dfd2",
+      "accent": "#8a6a2f",
+      "accent_ink": "#fffaf0",
+      "band": "#efe7d6"
+    },
+    "fuentes": {
+      "display": "Bitter",
+      "texto": "Public Sans"
+    },
+    "variantes": {
+      "cabecera": "partida-ciudad",
+      "navegacion": "linea-separadores",
+      "portada": "apertura-overlay",
+      "tarjetas": "fila-horizontal"
+    },
+    "articulo": "revista",
+    "estructura": "cable",
+    "ticker": "breaking",
+    "lema": "La frontera del Usumacinta",
+    "firma": "Redacción Tenosique",
+    "secciones": [
+      "Portada",
+      "Tenosique",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@tenosiquealdia.tabascomx.workers.dev",
+    "dominio": "tenosiquealdia.tabascomx.workers.dev"
+  },
+  {
+    "slug": "macuspanahoy",
+    "nombre": "Macuspana Hoy",
+    "region": "Macuspana",
+    "zona": "Macuspana",
+    "ciudad": "Macuspana",
+    "cms": "tabasco",
+    "arquetipo": "comunitario",
+    "paleta": {
+      "bg": "#f5f5f2",
+      "surface": "#ffffff",
+      "ink": "#0f0f0f",
+      "muted": "#66655f",
+      "line": "#e1e0d9",
+      "accent": "#d7263d",
+      "accent_ink": "#fff6f7",
+      "band": "#f0dedf"
+    },
+    "fuentes": {
+      "display": "Cormorant Garamond",
+      "texto": "Figtree"
+    },
+    "variantes": {
+      "cabecera": "centrada-filetes",
+      "navegacion": "pestanas-bloque",
+      "portada": "revista-partida",
+      "tarjetas": "imagen-arriba"
+    },
+    "articulo": "revista",
+    "estructura": "dos-columnas",
+    "ticker": "breaking",
+    "lema": "El petróleo y el río, al día",
+    "firma": "Redacción Macuspana",
+    "secciones": [
+      "Portada",
+      "Macuspana",
+      "Policía",
+      "Política",
+      "Economía",
+      "Deportes",
+      "Cultura"
+    ],
+    "contacto": "contacto@macuspanahoy.tabascomx.workers.dev",
+    "dominio": "macuspanahoy.tabascomx.workers.dev"
+  },
+  {
+    "slug": "memesoposicion",
+    "nombre": "Memes de Oposición",
+    "region": "Tabasco",
+    "zona": "Tabasco",
+    "ciudad": "Villahermosa",
+    "cms": "tabasco",
+    "arquetipo": "oscuro",
+    "paleta": {
+      "bg": "#0d0b10",
+      "surface": "#16131c",
+      "ink": "#f2eef7",
+      "muted": "#9a8fa8",
+      "line": "#2e2738",
+      "accent": "#ff3b6b",
+      "accent_ink": "#0d0b10",
+      "band": "#201a29"
+    },
+    "fuentes": {
+      "display": "Archivo Black",
+      "texto": "Inter"
+    },
+    "variantes": {
+      "cabecera": "izquierda-lema",
+      "navegacion": "riel-izquierdo",
+      "portada": "rejilla-destacada",
+      "tarjetas": "tarjeta-meme"
+    },
+    "articulo": "galeria",
+    "estructura": "portada-memes",
+    "ticker": "memes",
+    "lema": "El humor que sí molesta al poder",
+    "firma": "Equipo Memes",
+    "secciones": [
+      "Portada",
+      "Memes",
+      "Política",
+      "Viral",
+      "Archivo"
+    ],
+    "contacto": "contacto@memesoposicion.tabascomx.workers.dev",
+    "dominio": "memesoposicion.tabascomx.workers.dev"
+  }
+]
